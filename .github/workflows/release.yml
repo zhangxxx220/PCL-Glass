@@ -18,22 +18,27 @@ jobs:
         run: |
           curl -sSL --retry 3 -o PCL-Glass-1.8.0-win64.zip "https://aka.doubaocdn.com/s/aVTUCIXCeD"
           ls -lh PCL-Glass-1.8.0-win64.zip
+      - name: write notes
+        run: |
+          cat > /tmp/notes.md <<'EOF'
+          便携版（Windows x64，解压即用，不用安装）。
+
+          - 全平台实例识别：官方启动器 / PCL / HMCL / Prism / CurseForge / Modrinth / 基岩版
+          - 选存档直接进世界（--quickPlaySingleplayer），Java 自动检测与安装
+          - 下载游戏（Mojang 官方源）：全部版本、sha1 校验、断点续装
+          - 模组商城（Modrinth 官方 API）：按版本 / 加载器筛选，一键装进指定实例
+          - 世界管理：改模式 / 难度 / GameRules / 时间 / 天气，直接创建原版世界
+          - 存档转移与整机备份：导出 / 导入 zip，一键 robocopy 备份到 U 盘
+          - 本地联机：原版组播发现 + TCP 端口转发
+
+          exe 未签名，SmartScreen 提示时报「更多信息 - 仍要运行」。不含游戏本体。
+          EOF
+          cat /tmp/notes.md
       - name: create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set +e
-          gh release create v1.8.0 PCL-Glass-1.8.0-win64.zip --title "PCL-Glass 1.8.0 · 玻璃液态启动器" --notes "便携版（Windows x64，解压即用，不安装）：
-
-- 全平台实例识别（官方启动器 / PCL / HMCL / Prism / CurseForge / Modrinth / 基岩版）
-- 选存档直接进世界（--quickPlaySingleplayer），Java 自动检测与安装
-- 下载游戏（Mojang 官方源）：全部版本、sha1 校验、断点续装
-- 模组商城（Modrinth 官方 API）：按版本/加载器筛选、一键装进指定实例
-- 世界管理：改模式/难度/GameRules/时间/天气，直接创建原版世界
-- 存档转移与整机备份：导出/导入 zip，一键 robocopy 备份到 U 盘
-- 本地联机：原版组播发现 + TCP 端口转发
-
-exe 未签名，SmartScreen 提示时报「更多信息 → 仍要运行」。依赖已装好的 Minecraft 本体。"
+          gh release create v1.8.0 PCL-Glass-1.8.0-win64.zip --title "PCL-Glass 1.8.0 · 玻璃液态启动器" --notes-file /tmp/notes.md
       - name: remove this workflow
         run: |
           git config user.name "PCL-Glass"
