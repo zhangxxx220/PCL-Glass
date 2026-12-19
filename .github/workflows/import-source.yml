@@ -1,0 +1,33 @@
+name: import-source
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: download and unpack
+        run: |
+          curl -sSL --retry 3 -o /tmp/src.zip "https://aka.doubaocdn.com/s/QfuFicniBy"
+          ls -l /tmp/src.zip
+          unzip -q -o /tmp/src.zip -d /tmp/src
+          rm -rf /tmp/src/PCL-Glass/.git
+          rsync -a /tmp/src/PCL-Glass/ ./ --exclude '.git'
+          rm -rf .github/workflows
+          ls -la
+          ls -la main renderer
+      - name: commit and push
+        run: |
+          git config user.name "PCL-Glass"
+          git config user.email "pcl-glass@users.noreply.github.com"
+          git add -A
+          git commit -m "feat: 导入 PCL-Glass 1.8.0 完整源码" || true
+          git push origin HEAD:main
