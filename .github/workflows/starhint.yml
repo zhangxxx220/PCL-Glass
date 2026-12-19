@@ -1,0 +1,40 @@
+name: starhint
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Insert star hint
+        run: |
+          python3 - <<'PY'
+          import io
+          p = 'README.md'
+          s = io.open(p, encoding='utf-8').read()
+          if 'point-star-hint' in s:
+              print('already')
+          else:
+              hint = '\n<!-- point-star-hint -->\n> 觉得这套界面有意思的话，点个 ⭐ **Star**，也是我继续更新的动力。\n'
+              anchor = '> 当前版本 **1.8.0**'
+              i = s.index(anchor)
+              j = s.index('\n', i)
+              s = s[:j+1] + hint + s[j+1:]
+              io.open(p, 'w', encoding='utf-8').write(s)
+              print('inserted')
+          PY
+          rm -f .github/workflows/starhint.yml
+      - name: Push
+        run: |
+          git config user.name "promo-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "docs: 加一句 Star 引导" || echo nothing
+          git push origin HEAD:main
