@@ -1,10 +1,27 @@
 # PCL-Glass · 玻璃液态启动器
 
+[![release](https://img.shields.io/github/v/release/zhangxxx220/PCL-Glass?style=flat-square&color=22c55e&label=release)](https://github.com/zhangxxx220/PCL-Glass/releases/latest)
+[![downloads](https://img.shields.io/github/downloads/zhangxxx220/PCL-Glass/total?style=flat-square&color=38bdf8)](https://github.com/zhangxxx220/PCL-Glass/releases)
+[![license](https://img.shields.io/github/license/zhangxxx220/PCL-Glass?style=flat-square)](LICENSE)
+[![platform](https://img.shields.io/badge/platform-Windows%20x64-0ea5e9?style=flat-square)]()
+
 一个自己写的 **Minecraft 桌面启动器**（Electron，不是网页），界面对齐「液态玻璃」风格：全透明磨砂面板、自绘无边框窗口、玻璃质感的导航栏与按钮、统一的高光/折射边缘。
 
 目标是「点启动就直接进游戏」——不弹官方启动器、不弹二次菜单，选好世界就是 `--quickPlaySingleplayer` 直接落地。
 
-> 当前版本 **1.8.0**，作者自用工具，按 MIT 协议开源。与 Mojang / Microsoft 无关，不附带任何游戏本体。
+> 当前版本 **1.8.0**。与 Mojang / Microsoft 无关，不附带任何游戏本体。
+
+---
+
+## 下载
+
+| 方式 | 说明 |
+| --- | --- |
+| **便携版（推荐）** | [PCL-Glass-1.8.0-win64.zip](https://github.com/zhangxxx220/PCL-Glass/releases/latest/download/PCL-Glass-1.8.0-win64.zip) · 108 MB · 解压即用，不写注册表 |
+| 全部发布版本 | [Releases](https://github.com/zhangxxx220/PCL-Glass/releases) |
+| 源码 | 页面右上 `Code → Download ZIP`，或 `git clone https://github.com/zhangxxx220/PCL-Glass.git` |
+
+**怎么跑：** 解压 → 双击 `PCL玻璃液态.exe` → 首次会自动全盘扫描已装的 Minecraft（官方启动器 / PCL / HMCL / Prism / CurseForge / Modrinth 都认）。exe 未签名，SmartScreen 提示「未知发布者」时点「更多信息 → 仍要运行」。
 
 ---
 
@@ -42,7 +59,7 @@
 - 装完自动重扫，首页版本下拉立刻可用
 
 ### 四、模组商城（联网）
-- 直连 **Modrinth 官方开放 API**，免密钥、免注册
+- 直连 **Modrinth 官方开放 API**，免密钥、免注册、不花钱
 - 按游戏版本、加载器（Fabric / Forge / NeoForge / Quilt）过滤，可按下载量 / 最新 / 相关度排序
 - 选一个实例安装 → 自动挑该版本 + 加载器适配的文件，下到 `versions/<实例>/mods/`，并登记归属，启动时按实例隔离搬运，不会串到别的实例
 - 原版实例会被拦下并提示先装加载器
