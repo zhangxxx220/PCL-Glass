@@ -1,4 +1,4 @@
-; PCL-Glass 安装版脚本（NSIS 3，Linux/macOS 上用 makensis -INPUTCHARSET UTF8 即可构建）
+; PCL-Glass 安装版脚本（NSIS 3）。Linux / macOS 上：makensis -INPUTCHARSET UTF8 installer.nsi
 ; 构建前把 PCL-Glass-1.8.0-win64.zip 解到 build/app/
 
 Unicode true
@@ -36,7 +36,7 @@ BrandingText "${APPNAME_CN} ${APPVERSION}"
 
 Section "安装 ${APPNAME_CN}" SecMain
   SetOutPath "$INSTDIR"
-  File /r "app\*"
+  File /r "app/*"
 
   CreateShortCut "$DESKTOP\${APPNAME_CN}.lnk" "$INSTDIR\${APPEXE}" "" "$INSTDIR\${APPEXE}" 0
   CreateDirectory "$SMPROGRAMS\${APPNAME}"
