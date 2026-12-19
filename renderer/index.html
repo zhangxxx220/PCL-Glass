@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PCL · 玻璃液态</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Silkscreen:wght@400;700&display=swap" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===== 背景层 ===== -->
+<div class="bg" aria-hidden="true">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="blob b4"></div>
+  <div class="grid"></div>
+  <div class="vignette"></div>
+</div>
+
+<!-- ===== 标题栏 ===== -->
+<div class="titlebar">
+  <div class="tb-brand">
+    <div class="tb-logo">P</div>
+    <span class="tb-name">Plain Craft Launcher</span>
+    <span class="tb-tag">玻璃液态</span>
+  </div>
+  <div class="tb-actions">
+    <button class="winbtn" data-win="min" title="最小化">
+      <svg viewBox="0 0 12 12"><path d="M2 6h8" /></svg>
+    </button>
+    <button class="winbtn" data-win="max" title="最大化">
+      <svg viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" rx="1" /></svg>
+    </button>
+    <button class="winbtn close" data-win="close" title="关闭">
+      <svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" /></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ===== 主体 ===== -->
+<div class="app" id="app">
+
+  <!-- 侧边栏 -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 64 64" class="creeper">
+          <rect x="0" y="0" width="64" height="64" rx="16" fill="url(#gMark)" />
+          <g fill="#062a1b" opacity=".88">
+            <rect x="15" y="19" width="11" height="11" rx="1.5" />
+            <rect x="38" y="19" width="11" height="11" rx="1.5" />
+            <rect x="26" y="30" width="12" height="14" rx="1.5" />
+            <rect x="16" y="41" width="9" height="9" rx="1.5" />
+            <rect x="39" y="41" width="9" height="9" rx="1.5" />
+          </g>
+          <defs>
+            <linearGradient id="gMark" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9bf6c0" />
+              <stop offset="1" stop-color="#2fbf78" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <b>PCL</b>
+        <span>Launcher · Glass</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-view="home">
+        <svg viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5z" /></svg>
+        <span>开始游戏</span>
+      </button>
+      <button class="nav-item" data-view="download">
+        <svg viewBox="0 0 24 24"><path d="M12 3.5v10" /><path d="M7.8 9.8L12 14l4.2-4.2" /><path d="M4.5 16.5v1.8a1.7 1.7 0 001.7 1.7h11.6a1.7 1.7 0 001.7-1.7v-1.8" /></svg>
+        <span>下载游戏</span>
+        <i class="nav-badge hot">官方源</i>
+      </button>
+      <button class="nav-item" data-view="store">
+        <svg viewBox="0 0 24 24"><path d="M4.5 8.5h15l-1.2 10.2a1.8 1.8 0 01-1.8 1.6H7.5a1.8 1.8 0 01-1.8-1.6z" /><path d="M8.8 8.5V6.8a3.2 3.2 0 016.4 0v1.7" /><path d="M9.6 13.2h4.8" /></svg>
+        <span>模组商城</span>
+        <i class="nav-badge hot">官方</i>
+      </button>
+      <button class="nav-item" data-view="mods">
+        <svg viewBox="0 0 24 24"><path d="M9.5 3.5a2 2 0 013 0V6h3.5a1.5 1.5 0 011.5 1.5V11h-2a2 2 0 000 4h2v1.5a1.5 1.5 0 01-1.5 1.5H12v-2a2 2 0 00-4 0v2H5.5A1.5 1.5 0 014 16.5V13h2a2 2 0 000-4H4V7.5A1.5 1.5 0 015.5 6h4z" /></svg>
+        <span>模组管理</span>
+        <i class="nav-badge" id="modBadge">0</i>
+      </button>
+      <button class="nav-item" data-view="worlds">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17-2.6-2.4-2.6-14.6 0-17z" /></svg>
+        <span>世界</span>
+        <i class="nav-badge" id="worldBadge">0</i>
+      </button>
+      <button class="nav-item" data-view="versions">
+        <svg viewBox="0 0 24 24"><path d="M12 3l8.5 4.5L12 12 3.5 7.5z" /><path d="M3.5 12L12 16.5 20.5 12" /><path d="M3.5 16.5L12 21l8.5-4.5" /></svg>
+        <span>游戏版本</span>
+        <i class="nav-badge" id="verBadge">0</i>
+      </button>
+      <button class="nav-item" data-view="lan">
+        <svg viewBox="0 0 24 24"><path d="M2.5 9a15 15 0 0119 0" /><path d="M6 12.6a10 10 0 0112 0" /><path d="M9.5 16.2a5 5 0 015 0" /><circle cx="12" cy="19.5" r="1.3" /></svg>
+        <span>本地联机</span>
+        <i class="nav-badge hot">已恢复</i>
+      </button>
+      <button class="nav-item" data-view="settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8" /></svg>
+        <span>设置</span>
+      </button>
+    </nav>
+
+    <div class="side-info">
+      <div class="side-row"><span>Java 运行时</span><b id="sideJava">未配置</b></div>
+      <div class="side-row"><span>已装实例</span><b id="sideVer">0</b></div>
+      <div class="side-row"><span>模组</span><b id="sideMod">0</b></div>
+    </div>
+
+    <div class="side-foot">
+      <div class="engine">
+        <span class="dot" id="engineDot"></span>
+        <div class="engine-text">
+          <b>本地联机引擎</b>
+          <span id="engineText">待机 · UDP 4445</span>
+        </div>
+      </div>
+      <div class="account">
+        <div class="ava" id="accAva">S</div>
+        <div class="acc-text">
+          <b id="accName">Steve</b>
+          <span>离线账户</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 主区 -->
+  <main class="main">
+    <header class="topbar">
+      <div class="page-title">
+        <h1 id="pageTitle">开始游戏</h1>
+        <span id="pageSub">双版本 · 一个启动器</span>
+      </div>
+      <div class="top-actions">
+        <div class="search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
+          <input id="globalSearch" placeholder="搜索版本、模组、房间" autocomplete="off" />
+        </div>
+        <button class="icon-btn" id="btnOpenDir" title="打开游戏目录">
+          <svg viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 014.5 6H9l2 2.5h8A1.5 1.5 0 0120.5 10v7A1.5 1.5 0 0119 18.5H4.5A1.5 1.5 0 013 17z" /></svg>
+        </button>
+        <button class="icon-btn" id="btnOpenLogs" title="查看游戏日志">
+          <svg viewBox="0 0 24 24"><path d="M5 4.5h14v15H5z" /><path d="M8 9h8M8 12.5h8M8 16h5" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="stage" id="stage">
+
+      <!-- ========== 开始游戏 ========== -->
+      <section class="view active" id="view-home">
+        <div class="hero glass" data-liquid>
+          <div class="hero-glow"></div>
+          <div class="hero-main">
+            <div class="hero-eyebrow">
+              <span class="pill live"><i></i><span id="heroState">就绪</span></span>
+              <span class="pill" id="heroChannel">Java Edition</span>
+              <span class="pill soft" id="heroLoader">Java Edition</span>
+            </div>
+            <h2 class="hero-title" id="heroTitle">Java Edition</h2>
+            <p class="hero-desc" id="heroDesc">Java 版原始客户端，Fabric / Forge 双加载器，模组、光影、整合包全在这里。</p>
+            <div class="hero-pick">
+              <span class="hp-label">当前版本</span>
+              <div class="select-wrap glass">
+                <select id="heroVersion" aria-label="选择要启动的游戏版本"></select>
+                <svg viewBox="0 0 24 24" class="caret"><path d="M6 9.5l6 6 6-6" /></svg>
+              </div>
+              <button class="btn tiny ghost" id="btnVerPage">全部版本</button>
+              <button class="btn tiny ghost" id="btnGoDownload">下载版本</button>
+            </div>
+            <div class="hero-chips">
+              <span class="chip" id="chipVer">版本 —</span>
+              <span class="chip" id="chipMod">模组 0</span>
+              <span class="chip clickable" id="chipLan">
+                <span class="dotmini"></span>本地联机
+              </span>
+            </div>
+          </div>
+          <div class="hero-side">
+            <div class="orb o1"></div>
+            <div class="orb o2"></div>
+            <div class="orb o3"></div>
+            <button class="btn primary xl" id="launchBtn">
+              <span class="btn-label">启动游戏</span>
+              <svg viewBox="0 0 24 24" class="ico"><path d="M7 4.5l12 7.5-12 7.5z" /></svg>
+            </button>
+          </div>
+          <div class="launchbar" id="launchbar">
+            <div class="bar"><i id="barFill"></i></div>
+            <span class="ptext" id="barText">正在校验文件…</span>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h3>启动版本</h3>
+          <span class="muted">2 个渠道 · 本地扫描</span>
+        </div>
+
+        <div class="vgrid">
+          <button class="vcard glass active" data-ch="java" data-liquid>
+            <div class="vtop">
+              <div class="vicon java">
+                <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="url(#gJava)" /><g fill="#0b2a1c" opacity=".85"><rect x="15" y="19" width="11" height="11" rx="1.5" /><rect x="38" y="19" width="11" height="11" rx="1.5" /><rect x="26" y="30" width="12" height="14" rx="1.5" /><rect x="16" y="41" width="9" height="9" rx="1.5" /><rect x="39" y="41" width="9" height="9" rx="1.5" /></g><defs><linearGradient id="gJava" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ef2b8" /><stop offset="1" stop-color="#22c55e" /></linearGradient></defs></svg>
+              </div>
+              <div class="vstat" id="stat-java"><i></i>检测中</div>
+            </div>
+            <div class="vname">Java Edition</div>
+            <div class="vsub">Java 版 · Fabric / Forge</div>
+            <div class="vfoot"><span class="tag" id="javaTag">本地实例</span><span class="vgo">选择</span></div>
+          </button>
+
+          <button class="vcard glass" data-ch="bedrock" data-liquid>
+            <div class="vtop">
+              <div class="vicon bedrock">
+                <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" /><path d="M4 7.5l8 4.5 8-4.5M12 12v9" /></svg>
+              </div>
+              <div class="vstat" id="stat-bedrock"><i></i>检测中</div>
+            </div>
+            <div class="vname">基岩版</div>
+            <div class="vsub">Bedrock · 跨平台联机</div>
+            <div class="vfoot"><span class="tag">Xbox 账户</span><span class="vgo">选择</span></div>
+          </button>
+        </div>
+
+        <div class="section-head">
+          <h3>已识别安装</h3>
+          <div class="hstack">
+            <span class="muted" id="scanHint">全盘扫描 · 官方 / PCL / HMCL / 网易 / 基岩</span>
+            <button class="btn tiny" id="btnRescan">重新扫描</button>
+          </div>
+        </div>
+        <div class="instlist" id="instList"></div>
+
+        <div class="duo">
+          <div class="panel glass" data-liquid>
+            <div class="panel-head">
+              <h3>运行环境</h3>
+              <span class="muted" id="sysOs">—</span>
+            </div>
+            <div class="kv">
+              <div><span>CPU</span><b id="sysCpu">—</b></div>
+              <div><span>内存</span><b id="sysMem">—</b></div>
+              <div><span>游戏目录</span><b id="sysDir" class="ellipsis">—</b></div>
+              <div><span>已装版本</span><b id="sysVer">—</b></div>
+            </div>
+          </div>
+          <div class="panel glass" data-liquid>
+            <div class="panel-head">
+              <h3>快捷操作</h3>
+              <span class="muted">常用入口</span>
+            </div>
+            <div class="quick">
+              <button class="qbtn" data-act="dir"><span>打开游戏目录</span><i>Win + E</i></button>
+              <button class="qbtn" data-act="mods"><span>添加模组</span><i>.jar</i></button>
+              <button class="qbtn" data-act="lan"><span>开一个联机房间</span><i>局域网</i></button>
+              <button class="qbtn" data-act="logs"><span>查看启动日志</span><i>Console</i></button>
+            </div>
+            <div class="logbox" id="gameLog"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 官方模组商城 ========== -->
+      <section class="view" id="view-store">
+        <div class="dl-top glass" data-liquid>
+          <div class="dl-top-main">
+            <span class="pill live"><i></i>官方源 · modrinth.com</span>
+            <h2 class="dl-title">模组商城</h2>
+            <p class="dl-desc">直连 Modrinth 官方开放 API，搜全站模组、按你的游戏版本和加载器过滤，点「安装」直接落到对应实例，启动时自动归位。</p>
+            <div class="st-searchbar">
+              <input id="stSearch" placeholder="搜模组：sodium / 小地图 / 光影 / 优化…" autocomplete="off" />
+              <button class="btn primary" id="btnStSearch">搜索</button>
+            </div>
+            <div class="st-filters">
+              <label class="st-field"><span>游戏版本</span><select id="stGameVer"></select></label>
+              <label class="st-field"><span>加载器</span><select id="stLoader">
+                <option value="">全部</option>
+                <option value="fabric">Fabric</option>
+                <option value="forge">Forge</option>
+                <option value="neoforge">NeoForge</option>
+                <option value="quilt">Quilt</option>
+              </select></label>
+              <label class="st-field"><span>排序</span><select id="stIndex">
+                <option value="relevance">相关度</option>
+                <option value="downloads">下载量</option>
+                <option value="newest">最新发布</option>
+                <option value="updated">最近更新</option>
+              </select></label>
+              <label class="st-field grow"><span>装到哪个实例</span><select id="stInstance"></select></label>
+            </div>
+          </div>
+          <div class="dl-top-side">
+            <div class="st-note">免密钥、免注册、免费。装进去的 jar 在「模组管理」里能随时开关或删除，不会动你原来的模组。</div>
+            <div class="hstack">
+              <button class="btn tiny ghost" id="btnStPopular">看热门</button>
+              <button class="btn tiny ghost" id="btnStReset">重置筛选</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h3>搜索结果</h3>
+          <span class="muted" id="stCount">还没开始搜</span>
+        </div>
+        <div class="st-grid" id="stGrid"></div>
+        <div class="hstack st-more"><button class="btn" id="btnStMore" hidden>加载更多</button></div>
+      </section>
+
+      <!-- ========== 模组管理 ========== -->
+      <section class="view" id="view-mods">
+        <div class="section-head">
+          <h3>模组</h3>
+          <div class="hstack">
+            <span class="muted" id="modCount">0 个模组</span>
+            <label class="mod-target">
+              <span>目标实例</span>
+              <select id="modTarget"></select>
+            </label>
+            <button class="btn primary" id="btnAddMod">
+              <svg viewBox="0 0 24 24" class="ico"><path d="M12 5v14M5 12h14" /></svg>
+              <span>添加模组</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pending glass" id="pendingMods" hidden></div>
+
+        <div class="dropzone glass" id="dropzone" data-liquid>
+          <div class="dz-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5" /><path d="M4 16v3.5A1.5 1.5 0 005.5 21h13a1.5 1.5 0 001.5-1.5V16" /></svg>
+          </div>
+          <b>把 .jar 拖进来，自动判断该装哪个实例</b>
+          <span>读取 jar 里的 fabric.mod.json / mods.toml，按加载器和游戏版本自动归位</span>
+          <code id="modsPath">~/.minecraft/mods</code>
+        </div>
+
+        <div class="modlist" id="modList"></div>
+        <div class="modtip">模组来自 <code>mods/</code> 目录 · 停用只是把文件重命名为 <code>.jar.disabled</code>，不会删数据</div>
+        <div class="empty" id="modEmpty" hidden>
+          <b>还没有模组</b>
+          <span>把 Fabric / Forge 的 .jar 拖进上面的区域即可</span>
+        </div>
+      </section>
+
+      <!-- ========== 世界 ========== -->
+      <section class="view" id="view-worlds">
+        <div class="section-head">
+          <h3>存档列表</h3>
+          <div class="hstack">
+            <span class="muted" id="worldCount">扫描中…</span>
+            <button class="btn tiny primary" id="btnNewWorld">新建世界</button>
+            <button class="btn tiny" id="btnRescanWorlds">重新扫描</button>
+          </div>
+        </div>
+        <div class="world-wrap">
+          <div class="wgrid" id="worldGrid"></div>
+          <aside class="wpanel glass" id="worldDetail" data-liquid>
+            <div class="wempty" id="worldEmpty">
+              <b>还没有选中的世界</b>
+              <span>左边点一个存档，这里能改游戏模式、难度、作弊开关，也能加模组、备份、删除</span>
+            </div>
+            <div id="worldBody" hidden></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ========== 游戏版本 ========== -->
+      <!-- ========== 下载游戏 ========== -->
+      <section class="view" id="view-download">
+        <div class="dl-top glass" data-liquid>
+          <div class="dl-top-main">
+            <span class="pill live"><i></i>官方源 · piston-meta.mojang.com</span>
+            <h2 class="dl-title">下载 Java Edition</h2>
+            <p class="dl-desc">直接拉 Mojang 官方清单：客户端 jar、依赖库、natives、资源文件一次装齐，装完就出现在「游戏版本」里，点启动直接进游戏。</p>
+            <div class="dl-meta">
+              <span class="chip" id="dlLatest">最新正式版 —</span>
+              <span class="chip" id="dlCount">清单 —</span>
+              <span class="chip" id="dlDirChip">安装到 —</span>
+            </div>
+          </div>
+          <div class="dl-top-side">
+            <label class="dl-switch">
+              <input type="checkbox" id="dlAssets" checked />
+              <span>同时下载资源文件（声音 / 语言 / 贴图，缺了会黑屏无音）</span>
+            </label>
+            <div class="hstack">
+              <button class="btn tiny ghost" id="btnDlDir">换安装目录</button>
+              <button class="btn tiny ghost" id="btnDlOpen">打开目录</button>
+              <button class="btn tiny" id="btnDlRefresh">刷新清单</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dl-prog panel glass" id="dlProg" data-liquid hidden>
+          <div class="panel-head">
+            <h3 id="dlProgTitle">正在安装</h3>
+            <span class="muted" id="dlProgPct">0%</span>
+          </div>
+          <div class="dl-bar"><i id="dlBarFill"></i></div>
+          <div class="dl-prog-foot">
+            <span class="muted" id="dlProgText">准备中…</span>
+            <button class="btn tiny danger" id="btnDlCancel">取消</button>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h3>版本清单</h3>
+          <div class="hstack">
+            <div class="seg" id="dlFilter">
+              <button class="on" data-dlfilter="release">正式版</button>
+              <button data-dlfilter="snapshot">快照</button>
+              <button data-dlfilter="all">全部</button>
+            </div>
+            <input class="dl-search" id="dlSearch" placeholder="搜版本号，如 1.21.4" autocomplete="off" />
+          </div>
+        </div>
+        <div class="dl-list" id="dlList"></div>
+
+        <div class="panel glass tip" data-liquid>
+          <div class="panel-head"><h3>下载说明</h3><span class="muted">只装原版，加载器另装</span></div>
+          <ul class="tips">
+            <li><b>版本号</b>：现在官方用年份编号（如 26.4.1），老版本号 1.21.x 也都在清单里，能搜到。</li>
+            <li><b>装完在哪</b>：写到上面「安装到」的目录下，标准 <code>versions/ libraries/ assets/</code> 结构，别的启动器也认。</li>
+            <li><b>Fabric / Forge</b>：先在这儿装同号原版，再用对应安装器生成加载器版本；模组页会自动认出实例。</li>
+            <li><b>断点续传</b>：已下载且 sha1 校验通过的文件会跳过，中途取消再点安装能接着走。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="view" id="view-versions">
+        <div class="section-head">
+          <h3>所有版本</h3>
+          <div class="hstack">
+            <span class="muted" id="verCount">扫描中…</span>
+            <button class="btn tiny primary" id="btnImportVer">从别的启动器导入</button>
+            <button class="btn tiny" id="btnRescanVer">重新扫描</button>
+          </div>
+        </div>
+        <div class="ver-list" id="verList"></div>
+        <div class="panel glass tip" data-liquid>
+          <div class="panel-head"><h3>版本怎么调</h3><span class="muted">不影响存档</span></div>
+          <ul class="tips">
+            <li><b>设为默认</b>：下次打开启动器、首页点启动，用的就是这个版本。</li>
+            <li><b>进存档时</b>：会按存档自己的版本优先匹配同名版本，找不到才用默认版本。</li>
+            <li><b>加载器</b>：Fabric / Forge / NeoForge 版本要和模组对得上，换版本前先去模组页确认。</li>
+            <li><b>删除</b>：只把版本目录移到 <code>versions/.pcl-trash</code>，不真删，误删能挪回来。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ========== 本地联机 ========== -->
+      <section class="view" id="view-lan">
+        <div class="lan-hero glass" data-liquid>
+          <div>
+            <div class="hero-eyebrow">
+              <span class="pill live"><i></i>引擎在线</span>
+              <span class="pill soft">PCL 隐藏联机 · 已恢复</span>
+            </div>
+            <h2 class="hero-title sm">本地联机</h2>
+            <p class="hero-desc">不经过任何第三方服务器。房主开房后，同一局域网（或虚拟局域网）内的玩家扫描即可看到房间，进游戏直连 <b>127.0.0.1:25565</b>。</p>
+          </div>
+          <div class="lan-stats">
+            <div><span>本机 IP</span><b id="lanIp">—</b></div>
+            <div><span>发现端口</span><b>4445 / UDP</b></div>
+            <div><span>隧道</span><b id="lanTunnel">未连接</b></div>
+          </div>
+        </div>
+
+        <div class="lan-grid">
+          <div class="panel glass" data-liquid>
+            <div class="panel-head">
+              <h3>开房间</h3>
+              <span class="muted">房主</span>
+            </div>
+            <label class="field">
+              <span>房间名</span>
+              <input id="hostName" value="我的世界 · 生存" maxlength="24" />
+            </label>
+            <label class="field">
+              <span>世界端口（游戏「对局域网开放」的端口）</span>
+              <input id="hostMcPort" value="25565" inputmode="numeric" />
+            </label>
+            <label class="field">
+              <span>联机端口</span>
+              <input id="hostPort" value="25566" inputmode="numeric" />
+            </label>
+            <button class="btn primary block" id="btnHost">开放局域网房间</button>
+            <button class="btn ghost block" id="btnStopHost" hidden>关闭房间</button>
+          </div>
+
+          <div class="panel glass" data-liquid>
+            <div class="panel-head">
+              <h3>发现的房间</h3>
+              <button class="btn tiny" id="btnScan">扫描</button>
+            </div>
+            <div class="rooms" id="roomList">
+              <div class="rooms-empty">点击「扫描」开始搜索同一局域网内的房间</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel glass" data-liquid>
+          <div class="panel-head">
+            <h3>手动直连</h3>
+            <span class="muted">跨网段 / 虚拟局域网</span>
+          </div>
+          <div class="lan-grid three">
+            <label class="field"><span>房主 IP</span><input id="joinIp" placeholder="192.168.1.20" /></label>
+            <label class="field"><span>房主端口</span><input id="joinPort" value="25566" /></label>
+            <label class="field"><span>本机映射端口</span><input id="joinLocalPort" value="25565" /></label>
+          </div>
+          <div class="hstack">
+            <button class="btn primary" id="btnJoin">建立隧道</button>
+            <button class="btn ghost" id="btnLeave" hidden>断开</button>
+          </div>
+        </div>
+
+        <div class="panel glass logpanel" data-liquid>
+          <div class="panel-head">
+            <h3>联机日志</h3>
+            <span class="muted">实时</span>
+          </div>
+          <pre id="lanLog"></pre>
+        </div>
+      </section>
+
+      <!-- ========== 设置 ========== -->
+      <section class="view" id="view-settings">
+        <div class="panel glass" data-liquid>
+          <div class="panel-head"><h3>游戏与账户</h3><span class="muted">写入 settings.json</span></div>
+          <div class="field-row">
+            <label class="field grow"><span>主游戏目录（.minecraft）</span><input id="setDir" readonly /></label>
+            <button class="btn" id="btnPickDir">选择目录</button>
+          </div>
+          <div class="hintline">除主目录外，启动器会自动识别：官方启动器、PCL、HMCL、Prism / MultiMC、CurseForge、Modrinth、网易版、基岩版，以及各盘符下的 .minecraft。</div>
+          <div class="field-row">
+            <label class="field grow"><span>Java 路径（留空＝自动识别，识别不到会自动下载）</span><input id="setJava" placeholder="留空即可，启动时按游戏版本自动匹配 Java 8 / 17 / 21" /></label>
+            <button class="btn" id="btnPickJava">选择</button>
+            <button class="btn ghost" id="btnJavaScan">重新识别</button>
+          </div>
+          <div class="java-list" id="javaList"></div>
+          <div class="hintline">Java 由启动器自动处理：先扫本机已装的 JDK / JRE 和游戏自带的 runtime，找不到就按版本要求从 Adoptium 公开源自动下载（免注册、不花钱），装到启动器数据目录的 runtime 下，下次直接用。</div>
+          <div class="field-row">
+            <label class="field grow"><span>离线玩家名</span><input id="setName" maxlength="16" /></label>
+            <label class="field grow"><span>最大内存（MB）</span><input id="setMem" inputmode="numeric" /></label>
+          </div>
+        </div>
+
+        <div class="panel glass" data-liquid>
+          <div class="panel-head"><h3>界面</h3><span class="muted">液态玻璃</span></div>
+          <div class="slider-row">
+            <span>玻璃模糊</span>
+            <input type="range" id="setBlur" min="0" max="48" step="1" />
+            <b id="blurVal">26 px</b>
+          </div>
+          <div class="switch-row">
+            <div><b>启动后最小化启动器</b><span>点启动直接进游戏，启动器自动退到任务栏</span></div>
+            <button class="switch on" id="swMinimize" role="switch" aria-checked="true"><i></i></button>
+          </div>
+          <div class="switch-row">
+            <div><b>液态动效</b><span>背景光斑浮动与高光跟随</span></div>
+            <button class="switch on" id="swMotion" role="switch" aria-checked="true"><i></i></button>
+          </div>
+        </div>
+
+        <div class="panel glass" data-liquid>
+          <div class="panel-head"><h3>关于</h3><span class="muted">v1.4.1</span></div>
+          <div class="about">
+            <span>PCL 玻璃液态 · Electron 桌面应用（不是网页）</span>
+            <span id="aboutVer">Electron — · Node —</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div class="modal-mask" id="modalMask" hidden>
+  <div class="modal glass" id="modalBox" data-liquid>
+    <div class="modal-head">
+      <h3 id="modalTitle">新建世界</h3>
+      <button class="modal-x" id="modalClose" aria-label="关闭">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot">
+      <span class="modal-hint" id="modalHint">按官方存档格式直接写入 saves，地形进游戏时生成</span>
+      <div class="hstack">
+        <button class="btn" id="modalCancel">取消</button>
+        <button class="btn primary" id="modalOk">创建</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+{
+  "name": "pcl-glass",
+  "productName": "PCL-Glass",
+  "version": "1.8.0",
+  "description": "Plain Craft Launcher · 玻璃液态版 —— Minecraft 桌面启动器",
+  "main": "main.js",
+  "author": "PCL-Glass contributors",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable nsis",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^32.2.7",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.pcl.glass.launcher",
+    "productName": "PCL-Glass",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "main/**/*",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "artifactName": "PCL-Glass-${version}-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "PCL-Glass-${version}-portable.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "PCL 玻璃液态"
+    }
+  },
+  "homepage": "https://github.com/zhangxxx220/PCL-Glass#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhangxxx220/PCL-Glass.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zhangxxx220/PCL-Glass/issues"
+  },
+  "keywords": [
+    "minecraft",
+    "launcher",
+    "electron",
+    "glassmorphism",
+    "pcl",
+    "modrinth"
+  ]
+}
