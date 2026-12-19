@@ -13,6 +13,15 @@
 
 ---
 
+## 界面
+
+| | |
+| --- | --- |
+| ![首页 · 液态玻璃](docs/shots/01-home.jpg) | ![模组商城 · Modrinth](docs/shots/02-modstore.jpg) |
+| ![世界详情 · 改设置](docs/shots/03-world.jpg) | ![下载游戏 · 官方源](docs/shots/04-download.jpg) |
+
+> 全部截图都是真机跑出来的界面，不是设计稿；无边框窗口、磨砂面板、玻璃高光都是 CSS 自绘的。
+
 ## 下载
 
 两种装法都在同一下载页，按自己习惯挑：
@@ -20,7 +29,7 @@
 | 方式 | 文件 | 说明 |
 | --- | --- | --- |
 | **安装版**（常规用法） | [PCL-Glass-1.8.0-Setup.exe](https://github.com/zhangxxx220/PCL-Glass/releases/latest/download/PCL-Glass-1.8.0-Setup.exe) · 77 MB | 双击安装，默认装到 `Program Files\PCL-Glass`，自动创建桌面 + 开始菜单快捷方式，写入卸载项（控制面板可卸） |
-| **便携版**（U 盘 / 不想装） | [PCL-Glass-1.8.0-win64.zip](https://github.com/zhangxxx220/PCL-Glass/releases/latest/download/PCL-Glass-1.8.0-win64.zip) · 108 MB | 解压即用，不写注册表、不改系统，放 U 盘也能戌 |
+| **便携版**（U 盘 / 不想装） | [PCL-Glass-1.8.0-win64.zip](https://github.com/zhangxxx220/PCL-Glass/releases/latest/download/PCL-Glass-1.8.0-win64.zip) · 108 MB | 解压即用，不写注册表、不改系统，放 U 盘也能跑 |
 | 全部发布版本 | [Releases](https://github.com/zhangxxx220/PCL-Glass/releases) | 历史版本都在这里 |
 | 源码 | `Code → Download ZIP` 或 `git clone` | 348 KB，26 个文件 |
 
@@ -151,6 +160,8 @@ cd build && makensis -INPUTCHARSET UTF8 installer.nsi   # 产出 PCL-Glass-1.8.0
 - 模组商城只接了 Modrinth（CurseForge 需要 API Key，未接）
 - 启动器不含游戏本体，也没有账号登录（走离线用户名启动）
 - 网易版不识别、不唤起
+
+**关键词**：Minecraft 启动器 · PCL2 平替 · 玻璃液态 UI · Electron · Windows x64 · 免登录离线启动 · Modrinth 模组商城
 
 ## 许可证
 
