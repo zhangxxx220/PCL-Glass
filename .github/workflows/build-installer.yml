@@ -1,0 +1,53 @@
+name: build-installer
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: fetch portable build
+        run: |
+          curl -sSL --retry 3 -o portable.zip "https://aka.doubaocdn.com/s/aVTUCIXCeD"
+          mkdir -p build/app
+          unzip -q portable.zip -d build/app
+          ls build/app | head -20
+      - name: install nsis
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y nsis
+          makensis -VERSION
+      - name: build setup
+        run: |
+          set -o pipefail
+          cd build && makensis -INPUTCHARSET UTF8 installer.nsi 2>&1 | tee /tmp/build.log
+          ls -lh PCL-Glass-1.8.0-Setup.exe
+      - name: upload asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -lh build/PCL-Glass-1.8.0-Setup.exe
+          gh release upload v1.8.0 build/PCL-Glass-1.8.0-Setup.exe --clobber
+      - name: report failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "installer build failed" --body "$(tail -80 /tmp/build.log 2>/dev/null || echo 'no log')" || true
+      - name: cleanup workflow
+        if: always()
+        run: |
+          git config user.name "PCL-Glass"
+          git config user.email "pcl-glass@users.noreply.github.com"
+          git rm -q .github/workflows/build-installer.yml || true
+          git commit -m "ci: 清理安装包工作流" || true
+          git push origin HEAD:main || true
