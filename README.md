@@ -15,13 +15,16 @@
 
 ## 下载
 
-| 方式 | 说明 |
-| --- | --- |
-| **便携版（推荐）** | [PCL-Glass-1.8.0-win64.zip](https://github.com/zhangxxx220/PCL-Glass/releases/latest/download/PCL-Glass-1.8.0-win64.zip) · 108 MB · 解压即用，不写注册表 |
-| 全部发布版本 | [Releases](https://github.com/zhangxxx220/PCL-Glass/releases) |
-| 源码 | 页面右上 `Code → Download ZIP`，或 `git clone https://github.com/zhangxxx220/PCL-Glass.git` |
+两种装法都在同一下载页，按自己习惯挑：
 
-**怎么跑：** 解压 → 双击 `PCL玻璃液态.exe` → 首次会自动全盘扫描已装的 Minecraft（官方启动器 / PCL / HMCL / Prism / CurseForge / Modrinth 都认）。exe 未签名，SmartScreen 提示「未知发布者」时点「更多信息 → 仍要运行」。
+| 方式 | 文件 | 说明 |
+| --- | --- | --- |
+| **安装版**（常规用法） | [PCL-Glass-1.8.0-Setup.exe](https://github.com/zhangxxx220/PCL-Glass/releases/latest/download/PCL-Glass-1.8.0-Setup.exe) · 77 MB | 双击安装，默认装到 `Program Files\PCL-Glass`，自动创建桌面 + 开始菜单快捷方式，写入卸载项（控制面板可卸） |
+| **便携版**（U 盘 / 不想装） | [PCL-Glass-1.8.0-win64.zip](https://github.com/zhangxxx220/PCL-Glass/releases/latest/download/PCL-Glass-1.8.0-win64.zip) · 108 MB | 解压即用，不写注册表、不改系统，放 U 盘也能戌 |
+| 全部发布版本 | [Releases](https://github.com/zhangxxx220/PCL-Glass/releases) | 历史版本都在这里 |
+| 源码 | `Code → Download ZIP` 或 `git clone` | 348 KB，26 个文件 |
+
+**首次运行：** 启动器会自动全盘扫描已装的 Minecraft（官方启动器 / PCL / HMCL / Prism / CurseForge / Modrinth 都认）；没装 Java 也会自动下载对应大版本的运行时。exe 未签名，SmartScreen 提示「未知发布者」时点「更多信息 → 仍要运行」。
 
 ---
 
@@ -113,6 +116,7 @@ main/backup.js        识别可移动盘、存档导出导入、整机 robocopy 
 main/lan.js           局域网发现 + TCP 端口转发
 renderer/             界面（index.html / style.css / app.js，原生 JS）
 build/make-web.py     把界面裁成单文件网页演示版
+build/installer.nsi   安装版打包脚本（NSIS 3）
 ```
 
 ## 开发运行
@@ -124,17 +128,21 @@ npm start
 
 需要 Electron 32+。渲染层是原生 JS（没有 React/Vue、没有打包器），改完直接重启窗口就生效；主进程改了要重启应用。
 
-## 打包（Windows 便携版）
+## 打包
 
-仓库不带 Electron 二进制，自己组装即可（不需要 wine）：
-
+**便携版**（仓库不带 Electron 二进制，自己组装）：
 1. 下载 `electron-v32.3.3-win32-x64.zip` 并解压
 2. 删掉 `resources/default_app.asar`
 3. 把本仓库（`main.js`、`preload.js`、`package.json`、`main/`、`renderer/`）放进 `resources/app/`
 4. `electron.exe` 改名为 `PCL玻璃液态.exe`
-5. 整个目录打包成 zip，拷到 U 盘直接双击运行
+5. 整个目录打包成 zip
 
-也可以 `npm run dist:portable`（需要 electron-builder，Windows 本机可直接出 portable exe）。
+**安装版**（Windows 下有 NSIS 即可，Linux / macOS 也能直接构建）：
+```bash
+# 把便携版 zip 解到 build/app/
+unzip PCL-Glass-1.8.0-win64.zip -d build/app
+cd build && makensis -INPUTCHARSET UTF8 installer.nsi   # 产出 PCL-Glass-1.8.0-Setup.exe
+```
 
 ## 已知限制
 
