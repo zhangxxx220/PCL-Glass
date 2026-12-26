@@ -2088,3 +2088,140 @@ body.no-motion .blob { animation: none; }
 .st-skel { height: 96px; border-radius: 16px; background: rgba(255,255,255,.04); animation: stPulse 1.2s ease-in-out infinite; }
 @keyframes stPulse { 0%,100% { opacity: .55 } 50% { opacity: .95 } }
 .wsec .hstack.wrap { flex-wrap: wrap; }
+
+
+/* ============================================================
+   界面优化层 · 2026-12-25
+   目标：层次更清楚、可读性更好、交互有反馈、窄窗口与手机都能用
+   ============================================================ */
+:root{
+  --blur: 24px;
+  --txt: #eaf8f2;
+  --muted: rgba(234,248,242,.63);
+  --line: rgba(255,255,255,.17);
+  --focus: rgba(150,255,205,.62);
+}
+
+body{ font-size: 14px; line-height: 1.55; }
+
+/* 玻璃面板：边框更轻，内外高光更干净，投影更收敛 */
+.glass,
+.sidebar{
+  border-color: rgba(255,255,255,.17);
+  box-shadow:
+    0 40px 78px -52px rgba(0,0,0,.95),
+    0 1px 2px rgba(0,0,0,.34),
+    inset 0 1px 0 rgba(255,255,255,.5),
+    inset 0 -1px 0 rgba(255,255,255,.08);
+}
+
+/* 键盘可达：任何可操作元素都有清晰的焦点圈 */
+:where(button, input, select, textarea, a, [tabindex]):focus-visible{
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+/* 交互反馈：按下即回弹，悬停轻微上浮（触屏不会有悬停残留） */
+.nav-item:active{ transform: scale(.975); }
+.icon-btn:active{ transform: scale(.94); }
+.btn:active{ transform: translateY(0) scale(.98); }
+@media (hover: none){
+  .btn:hover, .icon-btn:hover, .nav-item:hover{ transform: none; }
+}
+
+/* 滚动条更细，不抢视线 */
+.stage::-webkit-scrollbar{ width: 6px; }
+.stage::-webkit-scrollbar-thumb{ background: rgba(255,255,255,.14); }
+.stage::-webkit-scrollbar-thumb:hover{ background: rgba(255,255,255,.24); }
+
+/* 选中文字用品牌绿 */
+::selection{ background: rgba(52,211,153,.32); color: #fff; }
+
+/* ---------- 中窄窗口：侧栏收窄 ---------- */
+@media (max-width: 1180px){
+  .sidebar{ width: 206px; padding: 14px 12px; }
+  .search{ width: 200px; }
+}
+
+/* ---------- 窄窗口：侧栏只留图标 ---------- */
+@media (max-width: 1000px){
+  .sidebar{ width: 76px; padding: 14px 10px; align-items: center; gap: 12px; }
+  .brand-text, .side-info, .side-foot, .nav-item span, .nav-badge{ display: none !important; }
+  .nav{ width: 100%; gap: 4px; }
+  .nav-item{ justify-content: center; padding: 12px 0; }
+  .nav-item svg{ width: 21px; height: 21px; }
+  .search{ width: 168px; }
+  .page-title span{ display: none; }
+}
+
+/* ---------- 手机：底部标签栏，内容单列 ---------- */
+@media (max-width: 780px){
+  html, body{ height: auto; overflow: auto; }
+  .app{ flex-direction: column; padding: 0 0 calc(80px + env(safe-area-inset-bottom)); }
+
+  .sidebar{
+    position: fixed; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom));
+    width: auto; height: auto; flex-direction: row; align-items: center;
+    padding: 6px; border-radius: 22px; z-index: 60; overflow: hidden;
+  }
+  .brand, .side-info, .side-foot{ display: none !important; }
+  .nav{ flex-direction: row; width: 100%; gap: 0; overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar{ display: none; }
+  .nav-item{
+    flex: 1 0 auto; min-width: 58px; flex-direction: column; gap: 3px;
+    padding: 8px 6px; font-size: 10px; border-radius: 16px;
+  }
+  .nav-item span{ display: block !important; font-size: 10px; white-space: nowrap; }
+  .nav-item svg{ width: 20px; height: 20px; }
+  .nav-badge{ display: none !important; }
+
+  .main{ gap: 4px; }
+  .topbar{ height: auto; padding: calc(10px + env(safe-area-inset-top)) 12px 6px; flex-wrap: wrap; gap: 8px; }
+  .page-title h1{ font-size: 17px; }
+  .top-actions{ width: 100%; justify-content: space-between; }
+  .search{ width: auto; flex: 1; }
+
+  .stage{ overflow: visible; padding: 6px 12px 10px; }
+  .hero{ flex-direction: column; min-height: 0; padding: 16px; gap: 14px; }
+  .hero-title{ font-size: 22px !important; }
+  .hero-desc{ font-size: 12.5px; }
+
+  /* 手机上按钮排布更顺手：整行、够大 */
+  .btn.xl{ width: 100%; height: 52px; font-size: 15px; }
+}
+
+/* ---------- 减弱动效偏好 ---------- */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation: none !important; transition: none !important; }
+}
+
+
+/* ============================================================
+   修复层 · 商城卡片等高 / 内容收敛 · 2026-12-25
+   ============================================================ */
+.st-grid { align-items: stretch; }
+.st-card { height: 100%; align-items: stretch; }
+.st-card .st-icon { align-self: flex-start; }
+.st-card .st-body { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; gap: 6px; }
+.st-card .st-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.st-card .st-desc {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden; min-height: 2.9em;
+}
+.st-card .st-tags { max-height: 3.2em; overflow: hidden; }
+.st-card .st-acts { margin-top: auto; }
+
+/* 修复层 · 下载页 · 2026-12-25 */
+.dl-list { max-height: calc(100vh - 420px); overscroll-behavior: contain; }
+#dlDirChip { max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-flex; }
+
+/* 修复层 · 商城筛选自适应 · 2026-12-25 */
+.st-filters .st-field { flex: 1 1 132px; min-width: 118px; }
+.st-filters .st-field.grow { flex: 1 1 180px; min-width: 170px; }
+
+/* 修复层 · 商城筛选四列自适应 · 2026-12-25b */
+.st-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(146px, 1fr)); gap: 10px; }
+.st-filters .st-field { min-width: 0; flex: none; }
+.st-filters .st-field.grow { min-width: 0; }
+.st-filters .st-field select { width: 100%; }

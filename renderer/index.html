@@ -102,7 +102,7 @@
       <button class="nav-item" data-view="lan">
         <svg viewBox="0 0 24 24"><path d="M2.5 9a15 15 0 0119 0" /><path d="M6 12.6a10 10 0 0112 0" /><path d="M9.5 16.2a5 5 0 015 0" /><circle cx="12" cy="19.5" r="1.3" /></svg>
         <span>本地联机</span>
-        <i class="nav-badge hot">已恢复</i>
+        <i class="nav-badge hot" id="lanBadge" hidden></i>
       </button>
       <button class="nav-item" data-view="settings">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8" /></svg>
@@ -144,7 +144,7 @@
       <div class="top-actions">
         <div class="search">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
-          <input id="globalSearch" placeholder="搜索版本、模组、房间" autocomplete="off" />
+          <input id="globalSearch" placeholder="搜模组 · 回车去商城" autocomplete="off" />
         </div>
         <button class="icon-btn" id="btnOpenDir" title="打开游戏目录">
           <svg viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 014.5 6H9l2 2.5h8A1.5 1.5 0 0120.5 10v7A1.5 1.5 0 0119 18.5H4.5A1.5 1.5 0 013 17z" /></svg>
@@ -348,7 +348,7 @@
         <div class="modtip">模组来自 <code>mods/</code> 目录 · 停用只是把文件重命名为 <code>.jar.disabled</code>，不会删数据</div>
         <div class="empty" id="modEmpty" hidden>
           <b>还没有模组</b>
-          <span>把 Fabric / Forge 的 .jar 拖进上面的区域即可</span>
+          <span>上面投放区拖 .jar 能装，也可以去「模组商城」搜一个</span>
         </div>
       </section>
 
@@ -464,7 +464,7 @@
           <div>
             <div class="hero-eyebrow">
               <span class="pill live"><i></i>引擎在线</span>
-              <span class="pill soft">PCL 隐藏联机 · 已恢复</span>
+              <span class="pill soft">PCL 隐藏联机 · 原版发现协议</span>
             </div>
             <h2 class="hero-title sm">本地联机</h2>
             <p class="hero-desc">不经过任何第三方服务器。房主开房后，同一局域网（或虚拟局域网）内的玩家扫描即可看到房间，进游戏直连 <b>127.0.0.1:25565</b>。</p>
@@ -544,7 +544,7 @@
           </div>
           <div class="hintline">除主目录外，启动器会自动识别：官方启动器、PCL、HMCL、Prism / MultiMC、CurseForge、Modrinth、网易版、基岩版，以及各盘符下的 .minecraft。</div>
           <div class="field-row">
-            <label class="field grow"><span>Java 路径（留空＝自动识别，识别不到会自动下载）</span><input id="setJava" placeholder="留空即可，启动时按游戏版本自动匹配 Java 8 / 17 / 21" /></label>
+            <label class="field grow"><span>Java 路径（自定义 javaw.exe，留空则自动识别）</span><input id="setJava" placeholder="留空即可，启动时按游戏版本自动匹配 Java 8 / 17 / 21" /></label>
             <button class="btn" id="btnPickJava">选择</button>
             <button class="btn ghost" id="btnJavaScan">重新识别</button>
           </div>
@@ -574,7 +574,7 @@
         </div>
 
         <div class="panel glass" data-liquid>
-          <div class="panel-head"><h3>关于</h3><span class="muted">v1.4.1</span></div>
+          <div class="panel-head"><h3>关于</h3><span class="muted" id="appVer">v—</span></div>
           <div class="about">
             <span>PCL 玻璃液态 · Electron 桌面应用（不是网页）</span>
             <span id="aboutVer">Electron — · Node —</span>

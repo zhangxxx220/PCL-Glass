@@ -1,49 +1,42 @@
-# PCL-Glass · 玻璃液态启动器
+# PCL 玻璃液态 · 1.6.0
 
-[![release](https://img.shields.io/github/v/release/zhangxxx220/PCL-Glass?style=flat-square&color=22c55e&label=release)](https://github.com/zhangxxx220/PCL-Glass/releases/latest)
-[![downloads](https://img.shields.io/github/downloads/zhangxxx220/PCL-Glass/total?style=flat-square&color=38bdf8)](https://github.com/zhangxxx220/PCL-Glass/releases)
-[![license](https://img.shields.io/github/license/zhangxxx220/PCL-Glass?style=flat-square)](LICENSE)
-[![platform](https://img.shields.io/badge/platform-Windows%20x64-0ea5e9?style=flat-square)]()
+Electron 桌面版 Minecraft 启动器（不是网页）。无边框窗口 + 全液态玻璃界面，自绘标题栏，原生 JS 渲染层。
+两版本入口：Java Edition、基岩版（网易版已移除）；本地联机走局域网直连（UDP 4445 发现 / TCP 端口转发）。
 
-一个自己写的 **Minecraft 桌面启动器**（Electron，不是网页），界面对齐「液态玻璃」风格：全透明磨砂面板、自绘无边框窗口、玻璃质感的导航栏与按钮、统一的高光/折射边缘。
+## 1.6.0 变更（启动先选世界）
+- 首页「启动游戏」改为先弹「进入世界」：列全部存档（按最后游玩排序），每行标明存档版本 / 模式 / 上次游玩 / 是否匹配到实例
+- 选中存档后按存档自己的版本自动找实例（只在该存档所在的 .minecraft 里找，换目录启动会找不到存档）
+  - 唯一匹配：直接带 `--quickPlaySingleplayer` 进世界
+  - 多个同号实例（如 1.21.4 与 1.21.4-Fabric 并存）：再弹一次让你选用哪个启动，模组跟着实例走
+  - 一个都没匹配到：提示缺版本，可用现有版本先启动（游戏会提示存档版本不一致、可升级），或一键跳到「下载游戏」并自动填好版本号
+- 「世界」页每张存档卡上的「进入世界」也走同一套匹配逻辑
+- 下载页装完自动把新版本设为默认启动版本，首页下拉与「直接启动」都用它
+- 「直接启动」按钮保留：不选存档，用当前默认版本进主菜单
 
-目标是「点启动就直接进游戏」——不弹官方启动器、不弹二次菜单，选好世界就是 `--quickPlaySingleplayer` 直接落地。
+## 1.5.0 变更（新增游戏下载）
+- 新增导航「下载游戏」页：直接读 Mojang 官方 `version_manifest_v2.json`，列出全部 900+ 个版本（正式版 / 快照 / 全部，可搜索版本号）
+- 一键安装走官方源，写出标准 `.minecraft` 结构：
+  - `versions/<id>/<id>.json` + `<id>.jar`（`piston-meta` 版本元数据 + 客户端 jar）
+  - `libraries/...`：依赖库 + natives 分类包，按 `rules` 过滤当前系统
+  - `assets/indexes/<id>.json` + `assets/objects/<前2位>/<hash>`：资源文件（声音/语言/贴图），可开关
+- 下载带 sha1 校验：已存在且校验通过的文件跳过，取消后再点安装可续；8 并发拉资源对象
+- 进度面板实时显示阶段、百分比、已下载字节，可中途取消
+- 装完自动重新扫描，新版本立刻出现在「游戏版本」与首页版本下拉，点启动即进游戏
+- 首页 hero 增加「下载版本」直达按钮；没有实例时也能从零装起
 
-> 当前版本 **1.8.0**。与 Mojang / Microsoft 无关，不附带任何游戏本体。
+## 1.3.0 变更
+- 世界页每张存档卡新增「进入世界」：直接用 `--quickPlaySingleplayer <存档名>` 拉起游戏并进入该存档
+- 1.20 以下版本没有该参数，会自动提示「本次进入主菜单」
+- 基岩版存档按钮为「打开客户端」（UWP 客户端不支持命令行直进存档）
 
-<!-- point-star-hint -->
-> 觉得这套界面有意思的话，点个 ⭐ **Star**，也是我继续更新的动力。
+## 1.2.0 变更
+- 移除网易版入口与扫描（不再识别 `MCLDownload` 目录）
+- 版本卡改为两列布局
 
----
+## 1.1.0 新增
 
-## 界面
-
-| | |
-| --- | --- |
-| ![首页 · 液态玻璃](docs/shots/01-home.jpg) | ![模组商城 · Modrinth](docs/shots/02-modstore.jpg) |
-| ![世界详情 · 改设置](docs/shots/03-world.jpg) | ![下载游戏 · 官方源](docs/shots/04-download.jpg) |
-
-> 全部截图都是真机跑出来的界面，不是设计稿；无边框窗口、磨砂面板、玻璃高光都是 CSS 自绘的。
-
-## 下载
-
-两种装法都在同一下载页，按自己习惯挑：
-
-| 方式 | 文件 | 说明 |
-| --- | --- | --- |
-| **安装版**（常规用法） | [PCL-Glass-1.8.0-Setup.exe](https://github.com/zhangxxx220/PCL-Glass/releases/latest/download/PCL-Glass-1.8.0-Setup.exe) · 77 MB | 双击安装，默认装到 `Program Files\PCL-Glass`，自动创建桌面 + 开始菜单快捷方式，写入卸载项（控制面板可卸） |
-| **便携版**（U 盘 / 不想装） | [PCL-Glass-1.8.0-win64.zip](https://github.com/zhangxxx220/PCL-Glass/releases/latest/download/PCL-Glass-1.8.0-win64.zip) · 108 MB | 解压即用，不写注册表、不改系统，放 U 盘也能跑 |
-| 全部发布版本 | [Releases](https://github.com/zhangxxx220/PCL-Glass/releases) | 历史版本都在这里 |
-| 源码 | `Code → Download ZIP` 或 `git clone` | 348 KB，26 个文件 |
-
-**首次运行：** 启动器会自动全盘扫描已装的 Minecraft（官方启动器 / PCL / HMCL / Prism / CurseForge / Modrinth 都认）；没装 Java 也会自动下载对应大版本的运行时。exe 未签名，SmartScreen 提示「未知发布者」时点「更多信息 → 仍要运行」。
-
----
-
-## 功能
-
-### 一、全平台实例识别
-启动器每次启动（或点「重新扫描」）都会做一次全盘探测，命中就列出来，不管你用哪个启动器下的游戏版本：
+### 全平台识别
+启动器不再只认一个 `.minecraft`。每次启动（或点「重新扫描」）会做一次全盘探测，命中即列出：
 
 | 来源 | 识别依据 |
 | --- | --- |
@@ -55,119 +48,96 @@
 | 基岩版 | `Microsoft.MinecraftUWP_*` 与 Betas 包 |
 | 其它 | 各盘符根目录向下 3 层内名字像 `.minecraft` 且含 `versions`/`saves`/`assets` 的目录 |
 
-盘符浅扫带时间预算，不会把界面卡住。
+盘符浅扫带 9 秒时间预算，不会把启动器卡死。
 
-### 二、启动游戏（Java Edition）
-- 自己解析 `versions/<id>/<id>.json`：拼 classpath、按 `rules` 过滤当前系统、解压 natives、拼 JVM 参数，直接 `spawn` `net.minecraft.client.main.Main`，跳过官方启动器
-- **Java 全自动**：不填路径也能跑。优先用设置里的 Java → 已装运行时 → 系统探测（按版本要求的大版本精确匹配）→ 都没有就去 **Mojang 官方运行时清单**按文件并发下载一个对应版本的 JRE 装上
-- 版本声明需要的 Java 大版本直接读 `javaVersion.majorVersion`，不靠版本号猜
-- 启动先选世界：列出全部存档，按存档自己的版本自动找实例
-  - 唯一匹配 → 带 `--quickPlaySingleplayer` 直接进世界
-  - 多个同号实例（1.21.4 与 1.21.4-Fabric 并存）→ 再让你选一次，模组跟着实例走
-  - 一个都没匹配到 → 提示缺版本，可用现有版本先启动，或一键跳到下载页并自动填好版本号
-- 基岩版走 `minecraft://` 协议唤起 Microsoft Store 版客户端（UWP 不支持命令行直进存档）
+### 世界（存档）页
+- 扫描所有已识别安装的 `saves/`，读 `level.dat`（自写 NBT 解析，含 gzip）
+- 显示世界名、游戏模式、难度、版本、大小、最后游玩时间
+- **存档删掉后自动从列表消失**（每次进页面重新扫，不是缓存）
+- 点一个世界 → 右侧详情：改游戏模式（生存/创造/冒险/旁观）、难度（和平/简单/普通/困难）、允许作弊、硬核
+  - 写入前自动备份 `level.dat` 为 `level.dat.pcl-bak`
+  - 只改定长字段的字节，不重排 NBT，风险最低
+- 备份世界（`saves/.pcl-backup/`）、打开文件夹、删除世界（移到 `saves/.pcl-trash/`，可手动恢复）
+- 基岩版世界是 LevelDB，只能看和删，内部设置不可改
 
-### 三、下载游戏（官方源）
-- 读 Mojang 官方 `version_manifest_v2.json`，列全部版本（正式版 / 快照 / 全部），可搜索
-- 一键装出标准 `.minecraft` 结构：版本 json + 客户端 jar + `libraries/` + `assets/`（资源可关）
-- 带 sha1 校验、断点续装、8 并发拉资源、进度面板可取消
-- 装完自动重扫，首页版本下拉立刻可用
+### 智能模组分发
+拖 `.jar` 进模组页，启动器自己判断该放哪：
 
-### 四、模组商城（联网）
-- 直连 **Modrinth 官方开放 API**，免密钥、免注册、不花钱
-- 按游戏版本、加载器（Fabric / Forge / NeoForge / Quilt）过滤，可按下载量 / 最新 / 相关度排序
-- 选一个实例安装 → 自动挑该版本 + 加载器适配的文件，下到 `versions/<实例>/mods/`，并登记归属，启动时按实例隔离搬运，不会串到别的实例
-- 原版实例会被拦下并提示先装加载器
-- 模组管理页：拖入 jar 自动识别它属于哪个实例（按 mod 元数据里的依赖版本 / 加载器判断），也可手动指定实例、开关模组、删除
+1. 读 jar 内 `fabric.mod.json` / `quilt.mod.json` / `META-INF/mods.toml` / `META-INF/neoforge.mods.toml`
+2. 拿到加载器类型和 `minecraft` 版本范围（`>=1.21 <1.22`、`[1.20.1,1.21)`、`1.20.x` 都支持）
+3. 遍历所有实例的版本，比对加载器 + 游戏版本
+4. 唯一匹配 → 直接装进 `versions/<id>/mods`；多匹配 → 列出候选让你点；零匹配 → 明确告诉你为什么装不上
 
-### 五、世界（存档）管理
-- 扫所有已识别安装的 `saves/`，自己解析 `level.dat`（NBT + gzip），显示世界名、模式、难度、版本、大小、最后游玩时间
-- 存档没了刷新即消失（每次进页面重扫，不缓存）
-- 世界详情里可以改：游戏模式（生存/创造/冒险/旁观）、难度、允许作弊、硬核、常用 GameRules（死亡不掉落、昼夜循环、生物生成、火焰蔓延、自然回血）、时间、天气
-  - 写入前自动留 `level.dat.pcl-bak`，只改定长字段，不重排 NBT
-- **直接创建世界**（不启动游戏）：按官方存档结构写 `saves/<名字>/level.dat`
-  - 写完整原版 `WorldGenSettings`（1.16+）：主世界 `minecraft:noise` + `overworld` 密度函数 + `multi_noise` 生物群系源，下界 / 末地同构，结构生成全开
-  - 世界类型：默认 / 超平坦 / 虚空 / 单生物群系（平原、沙漠、雪原、海洋、针叶林、丛林）
-  - 46 条原版默认 GameRules、种子、奖励箱、作弊、极限模式
-  - `initialized=0`，出生点与出生区块交给游戏自己生成
-- 备份世界（`saves/.pcl-backup/`）、删除（移到 `saves/.pcl-trash/`，可手动恢复）
+**版本隔离**：每个实例的模组存在 `versions/<id>/mods`，归属记录在 `mods/.pcl-owner.json`。
+启动某实例时自动把「别的实例的 jar」换回它自己的目录、把「本实例的 jar」载入 `mods/`，所以 Fabric 实例和 Forge 实例不会互相踩。
+没登记归属的 jar（手动扔进 `mods/` 的）视为所有实例共用，不会被搬走。
 
-### 六、存档转移与整机备份
-挂在世界设置里：
-- **一键备份整个游戏到 U 盘**：robocopy 多线程增量，把所有版本、存档、模组、配置拷到 `PCL备份_<目录名>_<时间戳>`，断了再点一次接着拷
-- **导出这个存档**：单个世界打 zip，目标默认落到可移动盘
-- **导入存档 zip**：解到 `saves/`，校验 `level.dat`，重名自动加「-导入N」，不覆盖原存档
+## 运行（Windows 便携版）
 
-### 七、本地联机
-- 用原版协议发现房间：`224.0.2.60:4445` 组播 `[MOTD]…[/MOTD][AD]port[/AD]`，同网段广播兜底。任何客户端「对局域网开放」都能被扫到，同端口多路径报文按「名称+端口」归并
-- 开房间：TCP 端口转发到本机，给同网段的人直连
-- 手动直连：填房主 IP + 端口
+1. 解压 `PCL-Glass-1.1.0-win64.zip`
+2. 双击 `PCL玻璃液态.exe`
+3. 首次会全盘扫描，扫不到就到「设置」手动指定 `.minecraft`
 
-### 八、界面
-- 无边框窗口、自绘标题栏、液态玻璃导航栏 / 卡片 / 按钮 / 弹层，统一高光与折射边缘
-- 页面：首页、游戏版本、下载游戏、世界、模组、模组商城、本地联机、设置
-- 全局最小化、关闭、拖拽移动；启动游戏后自动最小化
+> exe 未做代码签名，Windows SmartScreen 可能提示「未知发布者」，点「更多信息 → 仍要运行」即可。
 
----
+## 三张版本卡
 
-## 目录结构
+| 卡片 | 实际行为 |
+| --- | --- |
+| Java Edition | 直接 spawn `net.minecraft.client.main.Main`，跳过官方启动器，启动后启动器自动最小化 |
+| 基岩版 | `minecraft://` 协议唤起 Microsoft Store 版 |
 
-```
-main.js               主进程：窗口、IPC、启动编排、Java 准备
-preload.js            contextBridge 白名单（渲染层只能调这些）
-main/mc.js            版本解析、classpath、natives 解压、spawn java
-main/scan.js          多平台安装探测 + 世界扫描
-main/java.js          Java 探测 / Mojang 运行时下载 / Adoptium 兜底
-main/downloader.js    Mojang 版本与资源下载（sha1 校验、并发、续传）
-main/nbt.js           NBT 读写（level.dat）
-main/worldops.js      世界改设置 / 备份 / 删除 / 恢复
-main/worldcreate.js   不启动游戏直接写入原版存档
-main/modmeta.js       模组元数据解析、实例匹配、按实例分发
-main/modstore.js      Modrinth 搜索 / 版本 / 安装
-main/backup.js        识别可移动盘、存档导出导入、整机 robocopy 备份
-main/lan.js           局域网发现 + TCP 端口转发
-renderer/             界面（index.html / style.css / app.js，原生 JS）
-build/make-web.py     把界面裁成单文件网页演示版
-build/installer.nsi   安装版打包脚本（NSIS 3）
-```
+## 本地联机
 
-## 开发运行
+1. 房主进游戏，ESC → 对局域网开放，记下端口（默认 25565）
+2. 「本地联机」→ 开房间，填房间名和端口
+3. 同一局域网的人点「扫描」看到房间后一键接入，进游戏直连 `127.0.0.1:25565`
+4. 跨网段用「手动直连」，填房主 IP 和联机端口
 
+## 源码运行
 ```bash
 npm install
 npm start
 ```
 
-需要 Electron 32+。渲染层是原生 JS（没有 React/Vue、没有打包器），改完直接重启窗口就生效；主进程改了要重启应用。
+## 构建 Windows 便携版
+无 wine 环境，走手动组装：
+1. 下载 `electron-v32.3.3-win32-x64.zip` 解压
+2. 删 `resources/default_app.asar`，把本目录源码放进 `resources/app/`
+3. `electron.exe` 改名 `PCL玻璃液态.exe`
+4. 整目录打 zip
 
-## 打包
-
-**便携版**（仓库不带 Electron 二进制，自己组装）：
-1. 下载 `electron-v32.3.3-win32-x64.zip` 并解压
-2. 删掉 `resources/default_app.asar`
-3. 把本仓库（`main.js`、`preload.js`、`package.json`、`main/`、`renderer/`）放进 `resources/app/`
-4. `electron.exe` 改名为 `PCL玻璃液态.exe`
-5. 整个目录打包成 zip
-
-**安装版**（Windows 下有 NSIS 即可，Linux / macOS 也能直接构建）：
-```bash
-# 把便携版 zip 解到 build/app/
-unzip PCL-Glass-1.8.0-win64.zip -d build/app
-cd build && makensis -INPUTCHARSET UTF8 installer.nsi   # 产出 PCL-Glass-1.8.0-Setup.exe
+## 目录结构
+```
+main.js             主进程 / IPC
+preload.js          contextBridge 白名单
+main/mc.js          版本解析、classpath、natives 解压、spawn java
+main/scan.js        多平台安装探测 + 世界扫描
+main/nbt.js         NBT 读写（level.dat）
+main/worldops.js    世界改/备份/删除/恢复
+main/modmeta.js     模组元数据解析、实例匹配、按实例分发
+main/lan.js         局域网发现 + TCP 端口转发
+renderer/           界面（index.html / style.css / app.js）
 ```
 
+
+## v1.4.1 新增
+
+- **世界生成改成完整原版 WorldGenSettings**：1.16+ 存档直接写入 `WorldGenSettings`（`bonus_chest` / `seed` / `generate_features` / `dimensions`），主世界写 `minecraft:noise` + `minecraft:overworld` 密度函数 + `multi_noise` 生物群系源，下界写 `minecraft:nether`、末地写 `minecraft:end`，结构生成 `generate_features=1` 全开。读档不需要任何升级补丁，地形、结构、掉落、机制都走原版逻辑。
+- **世界类型**：默认（原版地形）/ 超平坦（4 层 + 村庄前哨矿井结构）/ 虚空（`the_void`，无层）/ 单生物群系（平原、沙漠、雪原、海洋、针叶林、丛林，用 `minecraft:fixed` 生物群系源）。去掉了手写容易出错、新版已改成世界预设的「放大化 / 巨型生物群系」。
+- **46 条原版默认 GameRules** 一并写入（含 `spawnRadius`、`maxEntityCramming`、`playersSleepingPercentage` 等数值型规则），另加「奖励箱」开关。1.15 及更早仍写 `generatorName` / `GeneratorOptions` 老字段。
+- `initialized=0`：进世界时由游戏自己定位出生点、生成出生区块，避免我们猜坐标把玩家塞进石头或水里。
+
+## v1.4.0 新增
+
+- **游戏版本页**：`main/versions` 列表按安装分组，每个版本可「启动 / 设为默认 / 打开目录 / 删除（移到 versions/.pcl-trash）/ 从别的启动器导入」，首页 hero 上有版本下拉，直接切换当前启动版本。
+- **直接创建世界**（`main/worldcreate.js`）：不启动游戏，按官方存档结构写 `saves/<名字>/level.dat`（gzip NBT）+ region/DIM-1/DIM1/data/playerdata 等目录。可选游戏模式、难度、超平坦/虚空/巨型生物群系/放大化、种子、作弊、极限模式。`DataVersion` 优先从客户端 jar 里的 `version.json`（`world_version`）读取，读不到按版本号查表。
+- **世界设置扩到原版玩法**（`main/worldops.js` 改为带类型整树重写 `decodeTyped/encodeTypedGzip`）：改游戏模式、难度、作弊、硬核，另加 GameRules（死亡不掉落、昼夜循环、生物生成、火焰蔓延、自然回血）、时间（早上/正午/夜晚）、天气（晴/雨/雷暴）。写入前自动留 `level.dat.pcl-bak`。
+- **世界详情内嵌模组**：点存档卡进设置面板，能看到该存档所在实例的模组，直接开关、添加 jar（按实例自动归位），也保留「进入世界」按钮（1.20+ 走 `--quickPlaySingleplayer`）。
+- **联机发现改成通用协议**：`224.0.2.60:4445` 原版组播 `[MOTD]…[/MOTD][AD]port[/AD]`，任何客户端「对局域网开放」都能被扫到；同网段广播兜底；同名同端口的多路径报文按「名称+端口」归并，优先非 169.254 地址。
+
 ## 已知限制
-
-- 基岩版存档只能查看 / 删除，生存设置改不了（LevelDB 格式）
-- 改存档设置要先把游戏退出，运行中写入会被游戏覆盖
-- 模组商城只接了 Modrinth（CurseForge 需要 API Key，未接）
-- 启动器不含游戏本体，也没有账号登录（走离线用户名启动）
-- 网易版不识别、不唤起
-
-**关键词**：Minecraft 启动器 · PCL2 平替 · 玻璃液态 UI · Electron · Windows x64 · 免登录离线启动 · Modrinth 模组商城
-
-## 许可证
-
-MIT，见 [LICENSE](LICENSE)。
-
-Minecraft 是 Mojang Studios / Microsoft 的商标与作品，本项目与其无关联，不包含任何游戏资源。
+- 基岩版世界只能查看与删除，生存设置不可改（LevelDB 格式）
+- 改存档设置需要游戏先退出，运行中写入会被游戏覆盖
+- 没有游戏本体下载功能，实例需要先用官方启动器 / PCL / HMCL 装好
+- 网易版已从启动器移除，不再识别与唤起

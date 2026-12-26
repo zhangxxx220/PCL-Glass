@@ -275,7 +275,7 @@ const VIEW_SUB = {
   mods: '按实例自动归位',
   worlds: '存档管理 · 模组 · 生存设置',
   versions: '多版本共存 · 一键切换',
-  lan: '隐藏联机入口 · 已恢复',
+  lan: '官方发现协议 · 开房或直连',
   settings: '本地配置'
 }
 
@@ -360,7 +360,7 @@ function renderInstalls () {
     const verChips = (inst.versions || []).slice(0, 4).map(v => `
       <button class="vchip" data-run="${esc(inst.id)}|${esc(v.id)}">
         <b>${esc(v.id)}</b>
-        <span>${esc(v.loader)} · ${esc(v.mcVersion)}</span>
+        <span>${esc(v.loader)}${v.mcVersion && v.mcVersion !== v.id ? ' · ' + esc(v.mcVersion) : ''}</span>
       </button>`).join('')
     const worldN = (state.worlds || []).filter(w => w.installId === inst.id).length
     return `
@@ -515,7 +515,7 @@ function openNewWorld () {
     <div class="field"><span>世界名称</span><input id="nwName" maxlength="40" placeholder="新的世界" value="新的世界" /></div>
     <div class="field"><span>用哪个版本建（决定存档的数据版本）</span>
       <div class="select-wrap glass" style="min-width:100%">
-        <select id="nwVer">${list.map(v => `<option value="${esc(versionKey(v))}" ${cur && versionKey(cur) === versionKey(v) ? 'selected' : ''}>${esc(v.id)} · ${esc(v.mcVersion || '')} · ${esc(v.loader || '原版')}</option>`).join('')}</select>
+        <select id="nwVer">${list.map(v => `<option value="${esc(versionKey(v))}" ${cur && versionKey(cur) === versionKey(v) ? 'selected' : ''}>${esc(v.id)}${v.mcVersion && v.mcVersion !== v.id ? ' · ' + esc(v.mcVersion) : ''} · ${esc(v.loader || '原版')}</option>`).join('')}</select>
         <svg viewBox="0 0 24 24" class="caret"><path d="M6 9.5l6 6 6-6" /></svg>
       </div>
     </div>
@@ -607,7 +607,7 @@ function updateStats () {
   $('#sysVer').textContent = `${installs.length} 处 / ${jv.length} 版`
   $('#modBadge').textContent = String(state.mods.length)
   if ($('#worldBadge')) $('#worldBadge').textContent = String((state.worlds || []).length)
-  if ($('#sideJava')) $('#sideJava').textContent = state.settings.javaPath ? '自定义' : 'PATH'
+  if ($('#sideJava')) $('#sideJava').textContent = state.settings.javaPath ? '自定义' : ((state.javaRows || []).length ? '已识别' : '启动时下载')
   if ($('#sideVer')) $('#sideVer').textContent = String(jv.length)
   if ($('#sideMod')) $('#sideMod').textContent = String(state.mods.length)
   if ($('#modCount')) $('#modCount').textContent = `${state.mods.length} 个模组`
@@ -1176,6 +1176,10 @@ async function refreshLan () {
   $('#btnLeave').hidden = !state.joining
   $('#engineDot').className = 'dot' + (state.hosting || state.joining ? '' : ' off')
   $('#engineText').textContent = state.hosting ? '房主 · 广播中' : state.joining ? '已接入隧道' : '待机 · UDP 4445'
+  const lanBadge = $('#lanBadge')
+  if (lanBadge) {
+    if (state.hosting) { lanBadge.hidden = false; lanBadge.className = 'nav-badge hot'; lanBadge.textContent = '房主' } else if (state.joining) { lanBadge.hidden = false; lanBadge.className = 'nav-badge hot'; lanBadge.textContent = '已接入' } else { lanBadge.hidden = true }
+  }
 }
 
 /* ---------- 设置 ---------- */
@@ -1247,6 +1251,14 @@ function fmtCount (n) {
   return String(x)
 }
 
+/* 长路径缩写：只留最后两段，完整路径放 title */
+function shortPath (p) {
+  const s = String(p || '')
+  if (s.length <= 30) return s
+  const parts = s.split(/[\\/]/).filter(Boolean)
+  return parts.length > 2 ? '…\\' + parts.slice(-2).join('\\') : s
+}
+
 function storeSelected () {
   const key = $('#stInstance') ? $('#stInstance').value : ''
   if (!key) return null
@@ -1271,7 +1283,12 @@ function fillStoreFilters () {
   })
   verSel.innerHTML = `<option value="">全部版本</option>` + vers.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('')
   insSel.innerHTML = insts.length
-    ? insts.map(v => `<option value="${esc(v.installPath + '|' + v.id)}">${esc(v.id)} · ${esc(v.mcVersion || '?')}${loaderOfVersion(v) ? ' · ' + loaderOfVersion(v) : ' · 原版'}</option>`).join('')
+    ? insts.map(v => {
+        const ldr = loaderOfVersion(v) || '原版'
+        const ver = v.mcVersion || v.id
+        const tail = (ver && ver !== v.id ? ver + ' · ' : '') + ldr
+        return `<option value="${esc(v.installPath + '|' + v.id)}">${esc(v.id)} · ${esc(tail)}</option>`
+      }).join('')
     : `<option value="">没有检测到实例</option>`
 
   // 默认选当前实例
@@ -1306,6 +1323,7 @@ async function storeSearch (reset) {
   store.loader = ($('#stLoader') && $('#stLoader').value) || ''
   store.index = ($('#stIndex') && $('#stIndex').value) || 'relevance'
   store.loading = true
+  if ($('#stCount')) $('#stCount').textContent = '搜索中…'
   if (reset) { store.offset = 0; store.hits = []; storeSkeleton(6) }
   const r = await api.store.search({
     query: store.query, gameVersion: store.gameVersion, loader: store.loader,
@@ -1409,7 +1427,7 @@ async function refreshJavaState () {
   const box = $('#javaList')
   if (box) {
     if (r.custom) box.innerHTML = `<div class="jrow"><b>自定义路径</b><span class="ellipsis">${esc(r.custom)}</span></div>`
-    else if (!state.javaRows.length) box.innerHTML = `<div class="jrow warn"><b>本机没找到 Java</b><span>首次启动游戏时会自动下载对应版本的运行时（免注册）</span></div>`
+    else if (!state.javaRows.length) box.innerHTML = `<div class="jrow warn"><b>本机没找到 Java</b><span>· 首次启动游戏时会自动下载对应版本的运行时（免注册）</span></div>`
     else box.innerHTML = state.javaRows.map(j => `<div class="jrow"><b>Java ${j.major || '?'}</b><span class="ellipsis" title="${esc(j.path)}">${esc(j.path)}</span></div>`).join('')
   }
 }
@@ -1421,6 +1439,7 @@ async function boot () {
   $('#sysCpu').textContent = state.sys.cpu
   $('#sysMem').textContent = `${state.sys.totalMem} MB / 可用 ${state.sys.freeMem} MB`
   $('#aboutVer').textContent = `Electron ${state.sys.electron} · Node ${state.sys.node}`
+  if ($('#appVer')) $('#appVer').textContent = 'v' + (state.sys.version || '1.8.0')
   $('#sysDir').textContent = state.settings.gameDir
 
   await loadSettings()
@@ -1467,7 +1486,8 @@ function renderDl () {
   if (!box) return
   $('#dlLatest').textContent = '最新正式版 ' + (dl.latest.release || '—')
   $('#dlCount').textContent = '清单 ' + dl.all.length + ' 个版本'
-  $('#dlDirChip').textContent = '安装到 ' + (dl.dir || '未设置')
+  $('#dlDirChip').textContent = '安装到 ' + shortPath(dl.dir || '未设置')
+  $('#dlDirChip').title = dl.dir || ''
   if (!dl.loaded) return
   const list = dlFiltered()
   if (!list.length) { box.innerHTML = '<div class="ver-empty">没匹配到版本，换个关键词试试</div>'; return }
@@ -1937,13 +1957,12 @@ document.addEventListener('click', async (e) => {
     const r = await api.lan.start({ name, mcPort, port })
     if (r.ok) {
       toast('房间已开放，局域网内可被发现')
-      lanLog(`房间「${name}」开放 · 转发 25565 → ${port}`)
     } else toast(r.error || '开放失败', true)
     refreshLan()
     return
   }
 
-  if (e.target.closest('#btnStopHost')) { await api.lan.stop(); toast('房间已关闭'); lanLog('房间已关闭'); refreshLan(); return }
+  if (e.target.closest('#btnStopHost')) { await api.lan.stop(); toast('房间已关闭'); refreshLan(); return }
 
   if (e.target.closest('#btnJoin')) {
     const ip = $('#joinIp').value.trim()
@@ -1953,13 +1972,12 @@ document.addEventListener('click', async (e) => {
     const r = await api.lan.join({ ip, port, localPort })
     if (r.ok) {
       toast('隧道已建立：127.0.0.1:' + r.localPort)
-      lanLog(`已接入 ${ip}:${port} → 127.0.0.1:${r.localPort}`)
     } else toast(r.error || '接入失败', true)
     refreshLan()
     return
   }
 
-  if (e.target.closest('#btnLeave')) { await api.lan.leave(); toast('已断开'); lanLog('已断开隧道'); refreshLan(); return }
+  if (e.target.closest('#btnLeave')) { await api.lan.leave(); toast('已断开'); refreshLan(); return }
 
   if (e.target.closest('#btnPickDir')) {
     const r = await api.mc.pickDir()
@@ -1998,7 +2016,15 @@ document.addEventListener('click', async (e) => {
   if (stInstall) { await storeInstall(stInstall.dataset.stinstall); return }
 
   const stOpen = e.target.closest('[data-stopen]')
-  if (stOpen) { await api.openUrl('https://modrinth.com/mod/' + stOpen.dataset.stopen); return }
+  if (stOpen) {
+    const url = 'https://modrinth.com/mod/' + stOpen.dataset.stopen
+    try {
+      const r = await api.openUrl(url)
+      if (r && r.ok === false) toast('没能打开浏览器：' + (r.error || '系统拒绝'), true)
+      else toast('已在浏览器打开 Modrinth 项目页')
+    } catch (err) { toast('打开失败：' + (err.message || err), true) }
+    return
+  }
 
   if (e.target.closest('#wBackupGame')) { await doBackupGame(state.world); return }
   if (e.target.closest('#wExport')) { if (state.world) await doExportWorld(state.world); return }
@@ -2056,6 +2082,18 @@ document.addEventListener('input', async (e) => {
     state.search = t.value.trim()
     renderMods()
   }
+})
+
+/* 顶部搜索：回车直接去商城搜，避免输入框看起来能用其实没反应 */
+document.addEventListener('keydown', (e) => {
+  if (!e.target || e.target.id !== 'globalSearch' || e.key !== 'Enter') return
+  const q = e.target.value.trim()
+  if (!q) return
+  const box = $('#stSearch')
+  if (box) box.value = q
+  const wasInited = store.inited
+  go('store')
+  if (wasInited) { store.hits = []; store.offset = 0; try { storeSearch(true) } catch (err) {} }
 })
 
 /* 拖放模组 */
