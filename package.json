@@ -1,10 +1,10 @@
 {
   "name": "pcl-glass",
   "productName": "PCL-Glass",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "description": "Plain Craft Launcher · 玻璃液态版 —— Minecraft 桌面启动器",
   "main": "main.js",
-  "author": "PCL-Glass contributors",
+  "author": "PCL Glass",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
@@ -43,21 +43,5 @@
       "allowToChangeInstallationDirectory": true,
       "shortcutName": "PCL 玻璃液态"
     }
-  },
-  "homepage": "https://github.com/zhangxxx220/PCL-Glass#readme",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/zhangxxx220/PCL-Glass.git"
-  },
-  "bugs": {
-    "url": "https://github.com/zhangxxx220/PCL-Glass/issues"
-  },
-  "keywords": [
-    "minecraft",
-    "launcher",
-    "electron",
-    "glassmorphism",
-    "pcl",
-    "modrinth"
-  ]
+  }
 }
